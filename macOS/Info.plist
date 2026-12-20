@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>PasteEx TXT</string>
+<key>CFBundleIdentifier</key><string>io.github.reflux-zzy.PasteExTXT</string>
+<key>CFBundleExecutable</key><string>PasteExTxt</string>
+<key>CFBundleIconFile</key><string>Paper</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>LSUIElement</key><true/>
+<key>NSPasteboardUsageDescription</key><string>检测复制的文字长度，并将长文本保存为本地 TXT 附件。</string>
+</dict></plist>

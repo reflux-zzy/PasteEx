@@ -1,0 +1,7 @@
+Files/
+*.exe
+Hook.cs
+status.log
+*.bak
+threshold.txt
+temp/
