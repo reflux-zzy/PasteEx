@@ -10,7 +10,7 @@ for arch in arm64 x86_64; do
   xcrun swiftc -swift-version 5 -O -target "$arch-apple-macosx13.0" main.swift -o "$work/$arch"
 done
 lipo -create "$work/arm64" "$work/x86_64" -output "$bin"
-lipo -verify_arch arm64 x86_64 "$bin"
+lipo "$bin" -verify_arch arm64 x86_64
 for n in 16 32 128 256 512; do
   sips -z "$n" "$n" ../Attachment/Paper.png --out "$work/Paper.iconset/icon_${n}x${n}.png" >/dev/null
   sips -z "$((n*2))" "$((n*2))" ../Attachment/Paper.png --out "$work/Paper.iconset/icon_${n}x${n}@2x.png" >/dev/null
