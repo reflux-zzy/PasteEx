@@ -1,0 +1,37 @@
+name: PasteEx TXT
+on:
+  push:
+    branches: [feature/macos-txt]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash macOS/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macOS
+          path: macOS/build/PasteExTXT-macOS.zip
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: |
+          ./Attachment/build.ps1
+          $test = Start-Process ./Attachment/PasteExTxt.exe -ArgumentList '--test' -Wait -PassThru
+          if ($test.ExitCode -ne 0) { throw 'Self-test failed' }
+          Compress-Archive -Path Attachment/PasteExTxt.exe,Attachment/README.md,LICENSE -DestinationPath PasteExTXT-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows
+          path: PasteExTXT-Windows.zip
